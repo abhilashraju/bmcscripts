@@ -1,0 +1,19 @@
+
+[Unit]
+Description=Assign IP
+After=network.target
+Wants=network.target
+
+[Service]
+
+Type=oneshot
+ExecStart=/usr/bin/assignip.sh eth1 164.10.10.10
+
+RemainAfterExit=no
+# Optional: make the service fail if the script exits with a
+# non‑zero status.
+Restart=no
+
+[Install]
+# The service is wanted by the normal multi‑user run level.
+WantedBy=multi-user.target
